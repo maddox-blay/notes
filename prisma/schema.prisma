@@ -11,3 +11,22 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+
+  publishedNotes Note[]
+
+  createdAt DateTime @default(now())
+}
+
+model Note {
+  id    Int    @id @default(autoincrement())
+  title String @unique
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+}
