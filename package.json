@@ -12,6 +12,7 @@
     "@mdxeditor/editor": "^4.0.4",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
+    "@tailwindcss/typography": "^0.5.20",
     "dotenv": "^17.4.2",
     "next": "16.2.10",
     "pg": "^8.22.0",

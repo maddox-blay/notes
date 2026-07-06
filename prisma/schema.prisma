@@ -22,11 +22,11 @@ model User {
 }
 
 model Note {
-  id    Int    @id @default(autoincrement())
-  title String @unique
-
-  userId Int
-  user   User @relation(fields: [userId], references: [id])
+  id      Int     @id @default(autoincrement())
+  title   String  @unique
+  content String? @db.Text
+  userId  Int
+  user    User    @relation(fields: [userId], references: [id])
 
   createdAt DateTime @default(now())
 }
