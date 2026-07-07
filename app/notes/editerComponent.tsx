@@ -30,7 +30,6 @@ import {
     InsertAdmonition,
     InsertCodeBlock,
     InsertFrontmatter,
-    InsertImage,
     InsertTable,
     InsertThematicBreak,
     ListsToggle,
@@ -39,23 +38,25 @@ import {
     ConditionalContents,
 } from "@mdxeditor/editor";
 import { FC } from "react";
+import { SaveToolbarButton } from "./savebutton";
 
 interface EditorProps {
   markdown: string;
   editorRef?: React.MutableRefObject<MDXEditorMethods | null>;
+  onSave: () => void;
 }
 
 /**
  * Extend this Component further with the necessary plugins or props you need.
  * proxying the ref is necessary. Next.js dynamically imported components don't support refs.
  */
-const Editor: FC<EditorProps> = ({ markdown, editorRef }) => {
+const Editor: FC<EditorProps> = ({ markdown, editorRef, onSave }) => {
   return (
     <MDXEditor
       onChange={(e) => console.log(e)}
       ref={editorRef}
       markdown={markdown}
-      contentEditableClassName="prose prose-xs max-w-none"
+      contentEditableClassName="prose prose-xs max-w-none prose-dark"
       plugins={[
         headingsPlugin(),
         listsPlugin(),
@@ -76,6 +77,8 @@ const Editor: FC<EditorProps> = ({ markdown, editorRef }) => {
         toolbarPlugin({
             toolbarContents: () => (
                 <DiffSourceToggleWrapper>
+                <SaveToolbarButton onClick={onSave}/>
+                <Separator />
                 <UndoRedo />
                 <Separator />
                 <BoldItalicUnderlineToggles />
@@ -86,7 +89,6 @@ const Editor: FC<EditorProps> = ({ markdown, editorRef }) => {
                 <ListsToggle />
                 <Separator />
                 <CreateLink />
-                <InsertImage />
                 <InsertTable />
                 <InsertThematicBreak />
                 <Separator />

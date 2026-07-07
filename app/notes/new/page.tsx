@@ -1,26 +1,36 @@
 'use client'
 
-import Image from 'next/image'
 import dynamic from 'next/dynamic'
 import { Suspense } from 'react'
-
+import { NoteDetailsForm } from './form'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { useState, useRef } from 'react'
+import { MDXEditorMethods } from '@mdxeditor/editor'
+import { createNote } from './actions'
+import { toast } from 'sonner'
 const EditorComp = dynamic(() => import('@/app/notes/editerComponent'), { ssr: false })
 
-const markdown = `
-Hello **world**!
-`
+const markdown = ``
 
 export default function Home() {
+  const [showDialog, setShowDialog] = useState(false)
+
+  function handleSave(){
+    setShowDialog(true)
+  }
+
   return (
     <>
-    <p>This is a bare-bones unstyled MDX editor without any plugins and no toolbar. Check the EditorComponent.tsx file for the code.</p>
-      <p>To enable more features, add the respective plugins to your instance - see <a className="text-blue-600" href="https://mdxeditor.dev/editor/docs/getting-started">the docs</a> for more details.</p>
-      <br />
     <div style={{border: '1px solid black'}}>
       <Suspense fallback={null}>
-        <EditorComp markdown={markdown} />
+        <EditorComp markdown={markdown} onSave={handleSave} />
       </Suspense>
     </div>
+    <Dialog open={showDialog} onOpenChange={setShowDialog}>
+        <DialogContent className="border-none shadow-none p-0">
+            <NoteDetailsForm/>
+        </DialogContent>
+    </Dialog>
     </>
   )
 }
